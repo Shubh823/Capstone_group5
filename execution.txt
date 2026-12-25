@@ -1,0 +1,79 @@
+========================================================================
+Innovative Newspaper by Role — Step-Wise Execution Guide
+========================================================================
+
+All commands below should be run from the project root directory:
+  c:\Users\SHUBHAM PATIL\OneDrive\Documents\ARYAN_CAPSTONE
+
+------------------------------------------------------------------------
+Step 1: Verify Python Version (3.11+ required)
+------------------------------------------------------------------------
+  python --version
+
+------------------------------------------------------------------------
+Step 2: (Optional) Create and Activate a Virtual Environment
+------------------------------------------------------------------------
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+
+------------------------------------------------------------------------
+Step 3: Install Required Python Dependencies
+------------------------------------------------------------------------
+  python -m pip install -r requirements.txt
+
+------------------------------------------------------------------------
+Step 4: Verify Source Input Files Exist in data/
+------------------------------------------------------------------------
+  Confirm the following read-only files are present in data/:
+    - data/Project_data.xlsx
+    - data/github_pull_requests.json
+    - data/github_commits_by_sprint.json
+    - data/copilot_usage.json
+    - data/copilot_cost.json
+    - data/README.md
+
+------------------------------------------------------------------------
+Step 5: Review / Update Configuration (Optional)
+------------------------------------------------------------------------
+  - config/settings.yaml : data_dir, db_path, as_of_date (default: 2026-12-23),
+                           thresholds, status_groups
+  - config/roles.yaml    : role definitions, view lists, default Agile Team
+                           filter (default: MosaicHub)
+
+------------------------------------------------------------------------
+Step 6: Build the SQLite Database from Scratch
+------------------------------------------------------------------------
+  python -m pipeline.build
+
+  Outputs generated:
+    - data/newspaper.db              (33 tables, 27 SQL views)
+    - reports/validation_report.md   (rows read/loaded/skipped & load_issue summary)
+
+------------------------------------------------------------------------
+Step 7: Run the Automated Test Suite
+------------------------------------------------------------------------
+  python -m pytest -v
+
+  Expected result: 22 passed (row counts, Copilot cost totals, commits,
+  model interactions, Past week counts, outlier PR adjustment, week
+  boundaries, freshness messages, and view source lineage).
+
+------------------------------------------------------------------------
+Step 8: Inspect Example Queries & Reports
+------------------------------------------------------------------------
+  - Run queries from: sql/example_queries.sql
+  - Read validation summary: reports/validation_report.md
+  - Read schema documentation: reports/data_dictionary.md
+  - Read project overview: README.md
+
+  Quick SQLite check (optional, using Python):
+    python -c "import sqlite3; c=sqlite3.connect('data/newspaper.db'); print(c.execute('SELECT * FROM v_week_window').fetchall())"
+
+------------------------------------------------------------------------
+Step 9: Re-running for a Different as_of_date (Dynamic Query-Time)
+------------------------------------------------------------------------
+  You can test another week window without rebuilding the database:
+    UPDATE settings SET value = '2026-12-28' WHERE key = 'as_of_date';
+  Or update dates.as_of_date in config/settings.yaml and re-run Step 6.
+
+========================================================================

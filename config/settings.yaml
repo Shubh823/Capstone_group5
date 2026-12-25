@@ -1,0 +1,51 @@
+paths:
+  data_dir: data
+  db_path: data/newspaper.db
+  excel_file: Project_data.xlsx
+  github_prs_file: github_pull_requests.json
+  github_commits_file: github_commits_by_sprint.json
+  copilot_usage_file: copilot_usage.json
+  copilot_cost_file: copilot_cost.json
+
+dates:
+  as_of_date: "2026-12-23"
+  week_start: monday
+  assumed_flow_timezone: "UTC"
+  pr_window_start: "2026-11-18"
+
+thresholds:
+  pr_large_changed_lines: 5000
+  pr_outlier_added_lines: 500000
+  daily_capacity_max_hrs: 8.0
+
+status_groups:
+  done:
+    - Done
+    - Closed
+  in_progress:
+    - Active
+    - Testing
+    - Resolved
+  not_started:
+    - New
+    - Refined
+  removed:
+    - Removed
+
+excluded_work_item_columns:
+  - ALM
+  - Project
+  - Tested By
+  - Milestone
+  - Effort
+  - Original Estimate(Hrs)
+  - Remaining work(Hrs)
+  - Completed Work(Hrs)
+  - Start Date
+  - SDLC Phase
+  - Related
+
+excluded_capacity_columns:
+  - Team Days Off
+  - Allocation %
+  - Mgmt

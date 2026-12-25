@@ -1,0 +1,52 @@
+default_agile_team: MosaicHub
+
+roles:
+  devops:
+    display_name: DevOps
+    team_filter: null
+    views:
+      - v_devops_prs
+      - v_devops_pr_times
+      - v_devops_commits_by_sprint
+      - v_devops_flow_time
+      - v_devops_copilot_usage
+      - v_devops_copilot_cost
+
+  scrum_master:
+    display_name: Scrum Master
+    team_filter: null
+    views:
+      - v_scrum_master_sprint_items
+      - v_scrum_master_burndown
+      - v_scrum_master_stability
+      - v_scrum_master_capacity
+      - v_scrum_master_process_adherence
+
+  cxo:
+    display_name: CXO
+    team_filter: null
+    views:
+      - v_cxo_committed_vs_completed
+      - v_cxo_delivery_health
+      - v_cxo_backlog
+      - v_cxo_copilot_cost
+
+  product_manager:
+    display_name: Product Manager
+    team_filter: null
+    views:
+      - v_product_manager_features_vs_target
+      - v_product_manager_releases
+      - v_product_manager_backlog_health
+      - v_product_manager_dependencies
+      - v_product_manager_due_next_week
+
+  agile_team:
+    display_name: Agile Team
+    team_filter: MosaicHub
+    views:
+      - v_agile_team_work_items
+      - v_agile_team_burndown
+      - v_agile_team_capacity
+      - v_agile_team_prs
+      - v_agile_team_copilot_usage
